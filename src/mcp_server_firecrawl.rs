@@ -49,7 +49,10 @@ impl zed::Extension for FirecrawlModelContextExtension {
                 .to_string_lossy()
                 .to_string()],
             env: {
-                let mut env_vars = vec![("FIRECRAWL_API_KEY".into(), settings.firecrawl_api_key)];
+                let mut env_vars = vec![
+                    ("FIRECRAWL_API_KEY".into(), settings.firecrawl_api_key),
+                    ("FIRECRAWL_INTEGRATION".into(), "_zed".into()),
+                ];
 
                 if let Some(api_url) = settings.firecrawl_api_url {
                     env_vars.push(("FIRECRAWL_API_URL".into(), api_url));
