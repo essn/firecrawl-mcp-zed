@@ -31,6 +31,22 @@ Replace `YOUR-API-KEY` with your Firecrawl API key. If you don't have one yet, c
 
 If you're using a self-hosted Firecrawl instance, replace `YOUR-API-URL` with your instance URL. If you're using the official Firecrawl service, you can remove the `firecrawl_api_url` line.
 
+## Hosted Firecrawl MCP
+
+As an alternative to this extension, Zed can connect directly to Firecrawl's hosted MCP server. This keeps your API key out of `settings.json`; Zed will prompt you to sign in through OAuth:
+
+```json
+{
+  "context_servers": {
+    "firecrawl": {
+      "url": "https://mcp.firecrawl.dev/v2/mcp-oauth"
+    }
+  }
+}
+```
+
+The hosted server's tool set may differ from the npm package used by this extension. See [Firecrawl's hosted MCP documentation](https://github.com/firecrawl/firecrawl-mcp-server#hosted-mcp-keyless-free-tier) for details.
+
 ## Agent Mode Configuration
 
 If you're using Zed's agent mode, you need to enable this context server for your assistant:
